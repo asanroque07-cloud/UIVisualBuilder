@@ -18,9 +18,10 @@ Shortcuts
   Ctrl/Cmd+Enter        Play: test your website
 
 Working form controls (Insert menu)
-  Buttons    Button, Outline, Submit, Reset, Round button. Pick "When clicked": go to a page, open a web address, send the form, clear the form, or show a message.
+  Buttons    Button, Outline, Submit, Reset, Round button. Pick "When clicked": go to a page, open a web address, scroll to a shape, send the form, clear the form, or show a message.
   Input      Text field, Email, Password, Number, Phone, Date, Search, Text area, File upload, Color picker, Slider.
   Selection  Dropdown, Radio group, Checklist, Checkbox, Switch.
+  Icons      A palette of ready-made line icons (stars, arrows, social, shop, media and more). Drop one like any shape, then change it with the Icon menu, recolor it with Text color and resize it with the handles.
   To choose what can be selected, select a Dropdown / Radio group / Checklist and type the choices in "What to select" (separate with commas).
   Then pick the "Selected by default" choice. Give every field a Field name and mark it Required if you like.
   Press Play (or open the exported page): typing, picking, ticking, sliding and uploading all work. Submit checks required fields and shows what was sent.
