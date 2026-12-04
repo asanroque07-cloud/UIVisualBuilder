@@ -16,6 +16,7 @@ let shareId = null;
 let members = [];
 let profileName = '';
 let googleOn = true;
+let sbOk = null; // null = not probed yet, false = project unreachable
 const queue = new Map();
 let flushTimer = 0;
 let sharedRole = {};
@@ -97,7 +98,8 @@ async function submitAuth(e) {
     authError(/invalid login/i.test(m) ? 'That email and password do not match an account.'
       : /already registered|already exists/i.test(m) ? 'That email already has an account. Log in instead.'
         : /rate limit/i.test(m) ? 'Too many attempts. Wait a minute and try again.'
-          : m);
+          : /failed to fetch|networkerror|load failed/i.test(m) ? unreachableMsg()
+            : m);
   } finally {
     btn.disabled = false;
     btn.textContent = mode === 'signup' ? 'Create account' : 'Log in';
@@ -107,6 +109,8 @@ async function submitAuth(e) {
 async function googleAuth() {
   if (!ON) { authError('Accounts are not connected yet. Add your Supabase project URL and anon key.'); return; }
   if (!googleOn) { authError('Google sign-in is not switched on for this project yet. Use email instead.'); return; }
+  await probeProviders();
+  if (sbOk === false) { authError(unreachableMsg()); return; }
   try {
     const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
     if (error) throw error;
@@ -125,11 +129,17 @@ async function probeProviders() {
   if (!ON) return;
   try {
     const r = await fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KEY } });
-    if (!r.ok) return;
+    if (!r.ok) { sbOk = false; return; }
     const s = await r.json();
+    sbOk = true;
     const ext = (s && s.external) || {};
     googleOn = !(ext.google === false || ext.google == null);
-  } catch (_) { }
+  } catch (_) { sbOk = false; }
+}
+
+function unreachableMsg() {
+  return 'Cannot reach your Supabase project at ' + SB_URL.replace(/^https?:\/\//, '')
+    + '. The project URL in supabase-config.js is wrong, or that project no longer exists.';
 }
 
 function initials(name, email) {
