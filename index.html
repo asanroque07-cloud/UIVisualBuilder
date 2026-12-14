@@ -14,31 +14,41 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Bricolage Grotesque",system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
-.logo{display:inline-flex;align-items:center}
-.logo svg{display:block;height:34px;width:34px;margin-right:9px;filter:drop-shadow(0 2px 4px rgba(255,90,54,.35))}
-.logo b{color:var(--acc);font-weight:800}
-.logo .drop{animation:drip 2.6s ease-in-out infinite}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:9px 14px;min-height:58px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+/* brand: same mark and wordmark as the three studios */
+.brand{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;flex:none;color:var(--ink)}
+.brand svg{display:block;height:32px;width:32px;filter:drop-shadow(0 4px 10px rgba(255,90,54,.28))}
+.brand .drop{transform-box:fill-box;transform-origin:50% 40%;animation:drip 2.8s ease-in-out infinite}
+.brand .uivb-wm{display:flex;flex-direction:column;line-height:1.06;font-weight:800;letter-spacing:-.02em}
+.brand .uivb-wm b{font-size:15.5px;color:var(--ink)}
+.brand .uivb-wm small{display:block;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
 @keyframes drip{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
-@media(prefers-reduced-motion:reduce){.logo .drop{animation:none}}
+@media(prefers-reduced-motion:reduce){.brand .drop{animation:none}}
 header .sp{flex:1}
-/* dark / light switch */
-.themebtn{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:66px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--mute);cursor:pointer;flex:none;transition:border-color .16s,background .16s}
-.themebtn svg{width:15px;height:15px;position:relative;z-index:1;transition:opacity .2s,color .2s}
-.themebtn .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 6px rgba(20,28,54,.2);transition:transform .26s var(--motion-spring)}
-.themebtn .sun{color:#e8a33d}
-.themebtn .moon{color:var(--blue)}
-:root[data-theme="dark"] .themebtn .knob{transform:translateX(32px)}
-:root[data-theme="light"] .themebtn .moon{opacity:.35}
-:root[data-theme="dark"] .themebtn .sun{opacity:.35}
-.themebtn:hover{border-color:var(--blue)}
-.themebtn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
-.tag{color:var(--mute);font-size:13px;white-space:nowrap}
+/* dark / light switch: same square button as the studios */
+.uivb-theme{display:grid;place-items:center;width:36px;height:36px;flex:none;padding:0;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+.uivb-theme:hover{border-color:var(--blue);transform:translateY(-1px)}
+.uivb-theme:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.uivb-theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.uivb-theme .sun{color:#e8a33d}
+.uivb-theme .moon{color:var(--blue)}
+:root[data-theme="dark"] .uivb-theme .sun{display:none}
+:root[data-theme="light"] .uivb-theme .moon{display:none}
+.tag{color:var(--mute);font-size:13px;white-space:nowrap;margin-left:4px;padding-left:14px;border-left:1px solid var(--line)}
 @media(max-width:1180px){.tag{display:none}}
-#tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;min-width:0}
-#pname{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:170px;min-width:0}
-#dev{margin:0;white-space:nowrap}
+body.ed .tag{display:none}
+#tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-start;min-width:0}
+#pname{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-weight:700;flex:0 1 240px;width:210px;min-width:130px;outline:none}
+#pname:focus{border-color:var(--blue);outline:3px solid var(--focus-ring);outline-offset:1px}
+/* device badge, like the studio badges */
+.devbadge{margin:0;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+#authActions,#acct{margin-left:auto}
+/* while editing, the guest Log in / Sign up buttons move into the menu, so the bar keeps one clean row */
+body.ed #authActions,body.ed #acct{display:none}
+body.ed #menuBtn{display:inline-flex}
+body.ed header .brand{min-width:0}
+body.ed header .btn{min-height:38px;padding:8px 12px}
+body.ed #tools .grp .btn{min-height:38px;padding:8px 9px}
 .grp{display:flex;gap:4px}
 button,select,input{font:inherit;color:inherit}
 .btn{border:1px solid var(--line);background:var(--bg);padding:8px 14px;border-radius:10px;cursor:pointer;transition:transform .15s,opacity .15s}
@@ -235,12 +245,13 @@ pre{margin:0;max-height:210px;overflow:auto;background:#14162b;color:#cfd4ff;pad
 @media(max-width:900px){
  body.ed{height:100dvh;overflow:hidden}
  body.ed header{position:sticky;top:0;z-index:10;padding:7px 10px;gap:6px 8px}
- body.ed header .logo{font-size:18px}
+ body.ed header .uivb-wm b{font-size:14px}
  #tools{flex:1 1 100%;justify-content:flex-start}
  body.ed #tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:center}
  #pname{grid-column:1/4;width:100%;min-width:0}
  #saved{display:none}
  #dev{display:none}
+ #tools>.sp{display:none}
  .grp{grid-column:4/6;gap:4px;justify-content:flex-end}
  .grp .btn.ico{flex:1 1 0;min-width:0;max-width:64px;padding:6px 4px}
  #home{grid-column:auto}
@@ -294,7 +305,7 @@ pre{margin:0;max-height:210px;overflow:auto;background:#14162b;color:#cfd4ff;pad
  .sizer{width:auto}
  .sizer select{max-width:180px}
 }
-@media(max-width:560px){.hero{align-items:start}.logo{font-size:20px}.sheet .tiles{grid-template-columns:repeat(3,1fr)}#grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}.th{height:100px}.pcard.new{min-height:160px}}
+@media(max-width:560px){.hero{align-items:start}.brand .uivb-wm b{font-size:14px}.sheet .tiles{grid-template-columns:repeat(3,1fr)}#grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}.th{height:100px}.pcard.new{min-height:160px}}
 @media(max-width:400px){.opts{grid-template-columns:1fr}.card{padding:16px}body.ed #tools>.btn{font-size:11px;padding-inline:2px}.pagebar .btn.sm{padding:5px 8px}.save-long{display:none}.save-short{display:inline}}
 @media(pointer:coarse){.btn,aside select,aside input[type=text],aside input[type=number],.card input[type=text],.card select{min-height:40px}.tile{padding:12px 4px}}
 /* form-control previews on the canvas */
@@ -383,8 +394,8 @@ pre{margin:0;max-height:210px;overflow:auto;background:#14162b;color:#cfd4ff;pad
 body{background:var(--bg);color:var(--ink)}
 body.ed{height:100dvh;overflow:hidden}
 header{position:relative;z-index:10;min-height:64px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 3px 14px rgba(25,34,64,.06)}
-.logo{font-size:22px;letter-spacing:-.035em}
-.logo svg{height:36px;width:36px}
+.brand .uivb-wm b{font-size:17px}
+.brand svg{height:34px;width:34px}
 #tools{gap:8px}
 #pname{height:42px;padding:8px 12px;border-radius:11px;background:var(--bg);border-color:var(--line);font-weight:600}
 .btn{min-height:40px;padding:9px 14px;border-radius:11px;background:var(--panel);font-weight:600;transition:transform .16s var(--motion-spring),box-shadow .16s,border-color .16s,background .16s,color .16s}
@@ -483,8 +494,8 @@ aside input[type=range]{height:38px}
 @media(min-width:901px) and (max-width:1180px){#editor>main{grid-template-columns:185px minmax(0,1fr) 250px;gap:12px;padding:12px}aside{padding:14px}.center{gap:10px}}
 @media(max-width:900px){
  body.ed header{position:sticky;top:0;padding:9px 10px;background:var(--panel);box-shadow:0 3px 12px rgba(25,34,64,.08)}
- body.ed header .logo{font-size:17px}
- body.ed header .logo svg{width:31px;height:31px;margin-right:7px}
+ body.ed header .uivb-wm b{font-size:14px}
+ body.ed header .brand svg{width:30px;height:30px}
  body.ed #tools{gap:7px}
  #tools>.btn,#tools .grp .btn{min-height:42px;border-radius:10px}
  #pname{height:42px;border-radius:10px}
@@ -538,7 +549,7 @@ aside input[type=range]{height:38px}
  .pcard.new{min-height:145px}
  .hero .acts{flex-direction:column}
  #homev .hero .acts .btn{width:100%}
- body.ed header .logo{font-size:16px}
+ body.ed header .uivb-wm b{font-size:13px}
  .pagebar .btn.sm{font-size:11px;padding:6px}
 }
 @media(pointer:coarse){.btn,.tile,aside select,aside input[type=text],aside input[type=number],.card input[type=text],.card select{min-height:44px}.tile{padding:12px 5px}}
@@ -581,7 +592,7 @@ aside input[type=range]{height:38px}
 .shwho small{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:900px){
  header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
- header .logo{grid-column:1;grid-row:1}
+ header .brand{grid-column:1;grid-row:1}
  #themeBtn{grid-column:3;grid-row:1;justify-self:end}
  #authActions,#acct{grid-column:2;grid-row:1;justify-self:end;display:flex;gap:6px}
  #authActions .btn{min-height:38px;padding:6px 12px;font-size:13px;border-radius:10px}
@@ -612,13 +623,12 @@ body.menuopen #mscrim{opacity:1;visibility:visible}
  body.menuopen{overflow:hidden}
  #menuBtn{display:inline-flex;grid-column:3;grid-row:1;justify-self:end}
  header #themeBtn,header #authActions,header #acct{display:none!important}
- header .logo{grid-column:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ header .brand{grid-column:1;min-width:0;overflow:hidden}
  #homev{grid-template-columns:minmax(0,1fr)}
  #homev>*:not(#side){grid-column:1}
  #side{display:none}
 }
-@media(min-width:901px){#mdrawer,#mscrim{display:none!important}}
-@media(max-width:420px){header .logo{font-size:18px}header .logo svg{width:30px;height:30px;margin-right:7px}}
+@media(max-width:420px){.brand .uivb-wm b{font-size:13px}.brand svg{width:28px;height:28px}}
 </style>
 <style>
 #sysdocs[hidden]{display:none}
@@ -675,12 +685,16 @@ body.menuopen #mscrim{opacity:1;visibility:visible}
 </head>
 <body data-sheet="">
 <header>
-  <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ff4a2e"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M18 15V34a14 14 0 0 0 28 0V15M32 33V47" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path class="drop" d="M32 7C32 7 25.5 14.5 25.5 19a6.5 6.5 0 0 0 13 0C38.5 14.5 32 7 32 7Z" fill="#1c1f3b"/></svg>UI<b>VisualBuilder</b></span><span class="tag">Make your first UI in just a minute</span>
-  <span class="sp"></span>
+  <span class="brand" title="UIVisualBuilder"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ff4a2e"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M18 15V34a14 14 0 0 0 28 0V15M32 33V47" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path class="drop" d="M32 7C32 7 25.5 14.5 25.5 19a6.5 6.5 0 0 0 13 0C38.5 14.5 32 7 32 7Z" fill="#1c1f3b"/></svg><span class="uivb-wm"><b>UIVisualBuilder</b><small>Website Studio</small></span></span>
+  <span class="tag">Make your first UI in just a minute</span>
+  <button class="uivb-theme" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Switch between dark and light mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></g><path class="moon" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>
+  </button>
   <div id="tools" role="toolbar" aria-label="Project actions" hidden>
     <input id="pname" type="text" aria-label="Project name">
-    <span class="hint" id="dev"></span>
+    <span class="devbadge" id="dev"></span>
     <span class="saved" id="saved" aria-live="polite"></span>
+    <span class="sp"></span>
     <span class="grp">
       <button class="btn ico" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
       <button class="btn ico" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
@@ -691,11 +705,6 @@ body.menuopen #mscrim{opacity:1;visibility:visible}
     <button class="btn play" id="playb" title="Test your website (Ctrl+Enter)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Play</button>
     <button class="btn pri" id="save" aria-label="Save design" title="Save design"><span class="save-long">Save design</span><span class="save-short" aria-hidden="true">Save</span></button>
   </div>
-    <button class="themebtn" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Switch between dark and light mode">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.9A8.7 8.7 0 0 1 9.1 3.4a8.8 8.8 0 1 0 11.5 11.5z"/></svg>
-      <span class="knob" aria-hidden="true"></span>
-    </button>
     <span id="authActions">
       <button class="btn" id="loginb" type="button">Log in</button>
       <button class="btn pri" id="signupb" type="button">Sign up</button>
