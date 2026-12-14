@@ -64,7 +64,8 @@
 /* shared studio pieces that were built with fixed dark colours */
 :root[data-theme="light"] .tabs button.on{background:rgba(73,69,200,.12);border-color:rgba(73,69,200,.42);color:var(--acc)}
 :root[data-theme="light"] .toast{background:#1b2240;color:#fff}
-:root[data-theme="light"] #lib{background:rgba(238,241,248,.94)}
+:root[data-theme="light"] #lib{background:var(--bg)}
+:root[data-theme="light"] #lib .libbox{position:relative;z-index:1}
 :root[data-theme="light"] .sbar,:root[data-theme="light"] .sfoot{background:rgba(255,255,255,.88)}
 :root[data-theme="light"] #stage{background:radial-gradient(60% 50% at 50% 0%,#f4f7ff,#e6ebf7 72%)}
 :root[data-theme="light"] .ccard img,:root[data-theme="light"] .ccard .noimg,:root[data-theme="light"] .mcard .shot{background:#eef2fa}
