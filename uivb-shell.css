@@ -1,0 +1,91 @@
+/* UIVisualBuilder studio shell
+   Shared look for Character Studio, Map Studio and Diagram Studio, so they
+   feel like rooms inside UIVisualBuilder instead of separate websites.
+   Loaded last, so it wins over each page's own header styles. */
+
+/* ---------- brand ---------- */
+.brand{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;flex:none}
+.brand .uivb-mark{width:32px;height:32px;flex:none;border-radius:9px;filter:drop-shadow(0 4px 10px rgba(255,90,54,.28))}
+.brand .uivb-wm{display:flex;flex-direction:column;line-height:1.06;font-weight:800;letter-spacing:-.02em}
+.brand .uivb-wm b{font-size:15.5px;color:var(--ink,#e9eefb)}
+.brand .uivb-wm small{display:block;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mute,#8b98b0)}
+.brand:hover .uivb-wm b{color:var(--acc,#7c8cff)}
+.brand .uivb-drop{transform-box:fill-box;transform-origin:50% 40%;animation:uivb-drip 2.8s ease-in-out infinite}
+@keyframes uivb-drip{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.brand .uivb-drop{animation:none}}
+
+/* ---------- theme switch ---------- */
+.uivb-theme{display:grid;place-items:center;width:36px;height:36px;flex:none;padding:0;border:1px solid var(--line,#2b3547);border-radius:11px;background:var(--panel2,#1a2130);color:var(--ink,#e9eefb);cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+.uivb-theme:hover{border-color:var(--acc,#7c8cff);transform:translateY(-1px)}
+.uivb-theme:focus-visible{outline:3px solid var(--acc,#7c8cff);outline-offset:2px}
+.uivb-theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.uivb-theme .sun{color:#e8a33d}
+.uivb-theme .moon{color:var(--acc,#7c8cff)}
+:root[data-theme="dark"] .uivb-theme .sun{display:none}
+:root[data-theme="light"] .uivb-theme .moon{display:none}
+
+/* ---------- light theme ----------
+   The three studios were built on dark palettes. In light mode we only swap
+   the palette, so every panel, field and button follows the app theme. */
+:root[data-theme="light"]{color-scheme:light;
+  --bg:#eef1f8;--panel:#ffffff;--panel2:#f4f6fc;--panel3:#e8ecf7;
+  --line:#d7ddec;--ink:#1b2240;--mute:#5b6580;--dim:#7c87a3;
+  --acc:#4945c8;--acc2:#0d9488;--pri:#4945c8;--blue:#4945c8;--warn:#b8730a;
+  --shadow:0 18px 44px rgba(20,28,54,.16)}
+:root[data-theme="light"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="light"] #top{background:var(--panel);border-bottom-color:var(--line)}
+:root[data-theme="light"] .btn{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+:root[data-theme="light"] .btn:hover{background:var(--bg);border-color:#b9c2d9}
+:root[data-theme="light"] .btn.pri{background:linear-gradient(135deg,#5b57dc,#4945c8);border-color:#4945c8;color:#fff}
+:root[data-theme="light"] .btn.danger{color:#b3261e;border-color:#e7c4c1}
+:root[data-theme="light"] .btn[aria-pressed="true"]{border-color:var(--acc);background:rgba(73,69,200,.12);color:var(--acc)}
+:root[data-theme="light"] .pname{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+:root[data-theme="light"] .pname:focus{border-color:var(--acc)}
+:root[data-theme="light"] .badge{color:#3f3aa8;background:rgba(73,69,200,.09);border-color:rgba(73,69,200,.26)}
+:root[data-theme="light"] .panel{background:var(--panel)}
+:root[data-theme="light"] .panel.left{border-color:var(--line)}
+:root[data-theme="light"] .panel.right{border-color:var(--line)}
+:root[data-theme="light"] code{background:rgba(28,31,59,.07)}
+:root[data-theme="light"] .tool{background:var(--panel2);border-color:var(--line);color:var(--mute)}
+:root[data-theme="light"] .tool:hover{color:var(--ink);border-color:#b9c2d9}
+:root[data-theme="light"] .tool.on{border-color:var(--acc);background:rgba(73,69,200,.1);color:var(--acc)}
+:root[data-theme="light"] .lib{background:var(--bg)}
+:root[data-theme="light"] .card{background:var(--panel);border-color:var(--line);color:var(--ink)}
+:root[data-theme="light"] .modal{background:rgba(19,26,48,.42)}
+:root[data-theme="light"] #toast{background:#1b2240;border-color:#1b2240;color:#fff}
+:root[data-theme="light"] .frame{background:var(--panel2)}
+:root[data-theme="light"] .stagebar{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .stagefoot{border-top-color:var(--line)}
+:root[data-theme="light"] #timebar{background:var(--panel);border-top-color:var(--line)}
+:root[data-theme="light"] .tl select,:root[data-theme="light"] .tl input[type=number],:root[data-theme="light"] .field input[type=number],:root[data-theme="light"] .field input[type=text],:root[data-theme="light"] .field select{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+:root[data-theme="light"] #canvaswrap{background:linear-gradient(180deg,#f6f8fd,#eaeefa)}
+:root[data-theme="light"] .emptyhint{background:rgba(255,255,255,.92);border-color:var(--line);color:var(--mute)}
+
+/* shared studio pieces that were built with fixed dark colours */
+:root[data-theme="light"] .tabs button.on{background:rgba(73,69,200,.12);border-color:rgba(73,69,200,.42);color:var(--acc)}
+:root[data-theme="light"] .toast{background:#1b2240;color:#fff}
+:root[data-theme="light"] #lib{background:rgba(238,241,248,.94)}
+:root[data-theme="light"] .sbar,:root[data-theme="light"] .sfoot{background:rgba(255,255,255,.88)}
+:root[data-theme="light"] #stage{background:radial-gradient(60% 50% at 50% 0%,#f4f7ff,#e6ebf7 72%)}
+:root[data-theme="light"] .ccard img,:root[data-theme="light"] .ccard .noimg,:root[data-theme="light"] .mcard .shot{background:#eef2fa}
+:root[data-theme="light"] .dgn{box-shadow:0 8px 20px rgba(24,32,60,.14)}
+:root[data-theme="light"] .dgn li{color:#3d4761}
+:root[data-theme="light"] .dgn header i{color:var(--acc)}
+:root[data-theme="light"] .dgn header button{background:rgba(255,255,255,.75);color:var(--mute)}
+:root[data-theme="light"] .dgn.rel,:root[data-theme="light"] .dgn.attr{background:var(--panel2)}
+:root[data-theme="light"] .dgn li em{color:#fff;background:#4945c8}
+:root[data-theme="light"] .dgn li em.fk{background:#0d9488}
+:root[data-theme="light"] .types button.on{background:rgba(73,69,200,.12);border-color:var(--acc);color:var(--acc)}
+:root[data-theme="light"] .types button.on b{background:rgba(73,69,200,.16);color:var(--acc)}
+:root[data-theme="light"] .pitem i{background:rgba(73,69,200,.1);color:var(--acc);border-color:rgba(73,69,200,.22)}
+:root[data-theme="light"] #linkMsg{color:#3f3aa8;background:rgba(73,69,200,.1);border-color:rgba(73,69,200,.3)}
+:root[data-theme="light"] .sec .state.ok{color:#137a48;background:rgba(44,180,110,.14)}
+:root[data-theme="light"] .sec .state.warn{color:#8a5a06;background:rgba(220,170,60,.18)}
+:root[data-theme="light"] #canvas{background-color:#f7f9ff;background-image:linear-gradient(rgba(40,60,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(40,60,120,.07) 1px,transparent 1px)}
+:root[data-theme="light"] #edges{color:#94a2bd}
+:root[data-theme="light"] #labels text{fill:#3a4664;stroke:#f7f9ff}
+:root[data-theme="light"] #sysbox b{color:#4945c8}
+
+/* light canvas rooms: keep the artboard bright, the room around it calm */
+:root[data-theme="light"] #stage{background:radial-gradient(65% 55% at 50% 0%,#f7f9ff,#e9edf8 72%)}
+:root[data-theme="light"] #view{box-shadow:0 16px 40px rgba(24,32,60,.18)}

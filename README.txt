@@ -49,6 +49,13 @@ Responsive: open Page settings > "Responsive (whole website)".
   Keep the layout, shrink to fit: everything scales with the screen - up on big monitors and down on phones - so the page always fills the full width with no side margins.   Fixed size: the design keeps its exact pixel size and is centred (it may grow up to 1.6x on very wide screens).
   In Play, pick a phone size from the size menu to test it.
 
+Reveal on scroll (any shape): select a shape, then pick "Reveal when scrolled into view" (Fade up, Fade in, Fade down, Slide from left, Slide from right or Zoom in) and a small delay.
+  In the exported page and in a real browser the shape appears when the visitor scrolls to it. Reveal is skipped when the visitor asks for reduced motion, and shapes stay visible in Play mode so you can test them.
+
+Studios: Character Studio, Map Studio and Diagram Studio open with the same UIVisualBuilder bar, logo and theme switch as the designer.
+  Use the sun / moon button to change theme. Your choice is saved for the whole app, so the designer and every studio stay in the same theme.
+  The UIVisualBuilder logo in a studio returns to your projects.
+
 Pages: use the tabs above the canvas. "+ Add page" and "Page settings" open popups.
 Size: pick a screen size from the dropdown above the canvas. Phone and tablet projects also have a Rotate button (portrait or landscape).
 Small screens: tap "+ Insert" to add shapes; tap a shape to edit it in the bottom sheet.
