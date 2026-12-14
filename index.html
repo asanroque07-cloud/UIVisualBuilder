@@ -682,6 +682,28 @@ body.menuopen #mscrim{opacity:1;visibility:visible}
  #sysdocs .rel{padding:2px 0}
 }
 </style>
+<style>
+/* the top bar uses the same sizes as the three studios: 54px bar, 32px mark,
+   15.5px name, tinted fields and 38px buttons */
+header{--hfield:#f4f6fc;--hline:#d7ddec;padding:9px 14px;min-height:54px;gap:10px;font-size:14px;box-shadow:none}
+:root[data-theme="dark"] header{--hfield:#1a2130;--hline:#2b3547}
+header .brand svg{height:32px;width:32px;border-radius:9px}
+header .brand .uivb-wm b{font-size:15.5px}
+header .uivb-theme{background:var(--hfield);border-color:var(--hline)}
+header #pname{font-size:14px;font-weight:700;padding:8px 10px;height:38px;min-height:38px;border-radius:9px;flex:0 1 260px;width:260px;background:var(--hfield);border-color:var(--hline)}
+header .devbadge{background:rgba(73,69,200,.09);border-color:rgba(73,69,200,.26);color:#3f3aa8}
+:root[data-theme="dark"] header .devbadge{background:rgba(157,154,255,.14);border-color:rgba(157,154,255,.32);color:#c9c7ff}
+header .btn{font-size:14px;min-height:38px;padding:8px 12px;border-radius:9px;background:var(--hfield);border-color:var(--hline);font-weight:600;box-shadow:none}
+header .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800;box-shadow:none}
+body.ed #menuBtn{width:36px;height:36px;border-radius:11px}
+/* the editor's main action uses the same purple as Save/Export in the studios */
+body.ed header .btn.pri{background:linear-gradient(135deg,#5b57dc,#4945c8);border-color:#4945c8;color:#fff}
+/* one purple "last" button, like every studio. Play keeps a small green icon */
+header .btn.play{background:var(--hfield);border-color:var(--hline);color:var(--ink);font-weight:600}
+header .btn.play svg{fill:#0f8a5f}
+header .btn.play{font-weight:700}
+header .grp .btn.ico{padding:8px 10px;min-height:38px}
+</style>
 </head>
 <body data-sheet="">
 <header>
